@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Palmeral – Restaurante en el Puerto de Málaga</title>
+  <meta name="description" content="Restaurante El Palmeral en el Muelle 2 del Puerto de Málaga. Cocina mediterránea, paella de marisco, vistas al mar, terraza y música en vivo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1f3c;
+      --navy-light: #1a3358;
+      --gold: #c8973a;
+      --gold-light: #e8b55a;
+      --white: #ffffff;
+      --cream: #faf8f4;
+      --gray: #6b7280;
+      --gray-light: #f3f4f6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(13, 31, 60, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 151, 58, 0.2);
+    }
+
+    .logo-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(165deg, var(--navy) 0%, var(--navy-light) 50%, #0a2a4a 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(200, 151, 58, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200, 151, 58, 0.05) 0%, transparent 50%);
+    }
+
+    /* Decorative palm silhouette */
+    .hero::after {
+      content: '🌴';
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      font-size: 18rem;
+      opacity: 0.04;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(200, 151, 58, 0.15);
+      border: 1px solid rgba(200, 151, 58, 0.3);
+      color: var(--gold);
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 0.9rem 1.8rem;
+      border-radius: 6px;
+      font-weight: 400;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--gold); background: rgba(200,151,58,0.1); }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat { text-align: left; }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Hero image mosaic */
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px;
+      gap: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-img:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-img:hover img { transform: scale(1.05); }
+
+    .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,31,60,0.4) 0%, transparent 50%);
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-title.white { color: var(--white); }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--gray);
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .about-image-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .about-badge strong { color: var(--gold); display: block; font-size: 1.1rem; }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.8rem;
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .feature-icon {
+      font-size: 1.1rem;
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text { font-size: 0.88rem; color: #374151; line-height: 1.4; }
+
+    /* ── ESPECIALIDADES ── */
+    #especialidades { background: var(--white); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .menu-card {
+      background: var(--cream);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e8e4dc;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,31,60,0.12); }
+
+    .menu-card-img {
+      height: 200px;
+      overflow: hidden;
+      background: var(--navy-light);
+      position: relative;
+    }
+
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .menu-card:hover .menu-card-img img { transform: scale(1.07); }
+
+    .menu-card-body { padding: 1.3rem 1.5rem; }
+    .menu-card-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+    .menu-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .menu-card-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.5; }
+
+    /* Emoji placeholder cuando no hay img */
+    .menu-emoji {
+      font-size: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    }
+
+    /* ── GALERÍA ── */
+    #galeria { background: var(--navy); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 10px;
+      margin-top: 3rem;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item:first-child { grid-column: 1 / 3; }
+    .gallery-item:nth-child(4) { grid-column: 3 / 5; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    /* ── EXPERIENCIA ── */
+    #experiencia { background: var(--cream); }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .exp-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border: 1px solid #e8e4dc;
+      transition: box-shadow 0.2s;
+    }
+
+    .exp-card:hover { box-shadow: 0 8px 30px rgba(13,31,60,0.1); }
+
+    .exp-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-text { font-size: 0.88rem; color: var(--gray); line-height: 1.5; }
+
+    /* ── RESEÑAS ── */
+    #resenas { background: var(--navy); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1.8rem;
+    }
+
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.65;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .review-author { font-size: 0.85rem; color: var(--gold); font-weight: 500; }
+
+    .rating-summary {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .rating-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .rating-detail { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+    /* ── INFO & CTA ── */
+    #contacto { background: var(--white); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+
+    .info-block { background: var(--cream); border-radius: 12px; padding: 2.5rem; }
+
+    .info-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    .info-label { font-size: 0.78rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; }
+    .info-val { font-size: 0.97rem; color: var(--navy); margin-top: 0.2rem; line-height: 1.5; }
+    .info-val a { color: var(--navy); text-decoration: none; }
+    .info-val a:hover { color: var(--gold); }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 12px;
+      padding: 2.5rem;
+      color: var(--white);
+    }
+
+    .cta-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    .cta-box p { color: rgba(255,255,255,0.7); font-size: 0.97rem; line-height: 1.65; margin-bottom: 2rem; }
+
+    .cta-actions { display: flex; flex-direction: column; gap: 1rem; }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.97rem;
+      transition: all 0.2s;
+    }
+
+    .cta-btn.gold { background: var(--gold); color: var(--navy); }
+    .cta-btn.gold:hover { background: var(--gold-light); }
+
+    .cta-btn.outline {
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: var(--white);
+    }
+
+    .cta-btn.outline:hover { border-color: var(--gold); background: rgba(200,151,58,0.1); }
+
+    /* ── MAP ── */
+    .map-wrap {
+      margin-top: 4rem;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 380px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070f1d;
+      color: rgba(255,255,255,0.5);
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .exp-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gallery-item:first-child, .gallery-item:nth-child(4) { grid-column: auto; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 4rem 5%; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-nav" href="#top">
+    <div class="logo-icon">🌴</div>
+    <span class="logo-text">El <span>Palmeral</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#especialidades">Carta</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="tel:+34952609649" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-badge">📍 Puerto de Málaga · Muelle 2</span>
+      <p class="hero-sub">Restaurante &amp; Terraza</p>
+      <h1>El Palmeral<br><em>de Málaga</em></h1>
+      <p>Cocina mediterránea con vistas al mar en el corazón del Puerto de Málaga. Paella de marisco, pescado fresco del día y espetos mientras el Mediterráneo te rodea.</p>
+      <div class="hero-actions">
+        <a href="tel:+34952609649" class="btn-primary">📞 Hacer Reserva</a>
+        <a href="#especialidades" class="btn-secondary">Ver la Carta →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">3.9★</div>
+          <div class="stat-label">Google · 1.380 reseñas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">350</div>
+          <div class="stat-label">Comensales de capacidad</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">11–2h</div>
+          <div class="stat-label">Todos los días</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-img">
+        <img src="assets/palmeral-dishes-1.jpg" alt="Platos del Restaurante El Palmeral Málaga" loading="eager">
+        <div class="img-overlay"></div>
+      </div>
+      <div class="hero-img">
+        <img src="assets/palmeral-meals-1.jpg" alt="Comida El Palmeral" loading="eager">
+        <div class="img-overlay"></div>
+      </div>
+      <div class="hero-img">
+        <img src="assets/palmeral-dishes-2.jpg" alt="Especialidades El Palmeral" loading="eager">
+        <div class="img-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <img src="assets/palmeral-meals-2.jpg" alt="Interior Restaurante El Palmeral">
+        <div class="about-badge">
+          <strong>€20 – €30</strong>
+          precio medio por persona
+        </div>
+      </div>
+      <div>
+        <span class="section-label">Sobre nosotros</span>
+        <h2 class="section-title">Donde el Puerto<br>te invita a quedarte</h2>
+        <div class="divider"></div>
+        <p class="section-desc">En el corazón del Palmeral de las Sorpresas, con el Mediterráneo como telón de fondo. Un espacio donde la cocina mediterránea de calidad se vive en una terraza abierta al mar con ambiente de música en vivo.</p>
+        <p class="section-desc" style="margin-top:1rem;">Capacidad para grupos de hasta 350 personas. Perfecto para celebraciones, eventos de empresa y comidas familiares en un entorno único.</p>
+        <div class="feature-list">
+          <div class="feature-item"><span class="feature-icon">🌊</span><span class="feature-text">Vistas al Puerto de Málaga</span></div>
+          <div class="feature-item"><span class="feature-icon">🎵</span><span class="feature-text">Música en vivo</span></div>
+          <div class="feature-item"><span class="feature-icon">☀️</span><span class="feature-text">Terraza exterior chill-out</span></div>
+          <div class="feature-item"><span class="feature-icon">♿</span><span class="feature-text">Acceso adaptado</span></div>
+          <div class="feature-item"><span class="feature-icon">💳</span><span class="feature-text">Todas las tarjetas</span></div>
+          <div class="feature-item"><span class="feature-icon">📅</span><span class="feature-text">Reservas disponibles</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <span class="section-label">Lo que ofrecemos</span>
+      <h2 class="section-title">Nuestras Especialidades</h2>
+      <div class="divider" style="margin:1.2rem auto 0;"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="assets/palmeral-dishes-1.jpg" alt="Paella de marisco" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">Estrella de la casa</div>
+          <div class="menu-card-title">Paella de Marisco</div>
+          <div class="menu-card-desc">Arroz en su punto con marisco fresco del día. La propuesta más popular del Palmeral.</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="assets/palmeral-meals-1.jpg" alt="Pescado fresco" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">Del Mediterráneo</div>
+          <div class="menu-card-title">Pescado Fresco del Día</div>
+          <div class="menu-card-desc">Selección de pescado fresco a la plancha o frito. Del mar a tu mesa sin intermediarios.</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="assets/palmeral-espetos.jpg" alt="Espetos de Sardinas Málaga" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">Tradición malagueña</div>
+          <div class="menu-card-title">Espetos de Sardinas</div>
+          <div class="menu-card-desc">Sardinas en espeto al estilo malagueño. Un clásico que no puede faltar junto al mar.</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="assets/palmeral-mariscos.jpg" alt="Mariscos El Palmeral" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">Mar y montaña</div>
+          <div class="menu-card-title">Selección de Mariscos</div>
+          <div class="menu-card-desc">Gambas, langostinos, mejillones y más. Marisco de calidad en un entorno privilegiado.</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="assets/palmeral-dishes-2.jpg" alt="Arroces El Palmeral" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">Especialidad</div>
+          <div class="menu-card-title">Arroces de la Casa</div>
+          <div class="menu-card-desc">Distintas variedades de arroz cocinadas con mimo. Ingredientes frescos y sabor auténtico.</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="assets/palmeral-vinos.jpg" alt="Vinos y Cócteles El Palmeral" loading="lazy">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-tag">Para brindar</div>
+          <div class="menu-card-title">Carta de Vinos y Cócteles</div>
+          <div class="menu-card-desc">Vinos andaluces y de autor, cócteles frescos y el mejor ambiente para disfrutarlos con vistas al puerto.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <span class="section-label" style="color:var(--gold-light);">Nuestro espacio</span>
+      <h2 class="section-title white">Galería</h2>
+      <div class="divider" style="margin:1.2rem auto 0;"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="assets/palmeral-dishes-1.jpg" alt="Platos El Palmeral" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="assets/palmeral-meals-1.jpg" alt="Gastronomía El Palmeral" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="assets/palmeral-dishes-2.jpg" alt="Especialidades Málaga" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="assets/palmeral-meals-2.jpg" alt="Interior El Palmeral" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <span class="section-label">Por qué elegirnos</span>
+      <h2 class="section-title">Una experiencia completa</h2>
+      <div class="divider" style="margin:1.2rem auto 0;"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-icon">🌅</div>
+        <div class="exp-title">Vistas al Mediterráneo</div>
+        <div class="exp-text">Ubicación privilegiada en el Muelle 2. Come con el mar de fondo y el Puerto de Málaga a tus pies.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🎶</div>
+        <div class="exp-title">Música en Vivo</div>
+        <div class="exp-text">Ambiente animado con actuaciones en directo. Ideal para alargar la sobremesa y disfrutar del momento.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">👥</div>
+        <div class="exp-title">Grupos y Eventos</div>
+        <div class="exp-text">Capacidad para hasta 350 personas. Salón interior amplio y terraza exterior para cualquier celebración.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🕑</div>
+        <div class="exp-title">Abierto Cada Día</div>
+        <div class="exp-text">De 11:00 a 02:00 sin descanso semanal. El almuerzo, la cena y la copa de después, todo en el mismo lugar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <span class="section-label" style="color:var(--gold-light);">Lo que dicen</span>
+      <h2 class="section-title white">Reseñas de Clientes</h2>
+      <div class="divider" style="margin:1.2rem auto 0;"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"La paella de marisco, espectacular. La terraza con vistas al puerto te hace sentir que estás de vacaciones aunque vivas en Málaga."</p>
+        <div class="review-author">— María G. · Google Reviews</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p class="review-text">"Lugar único en el Palmeral de las Sorpresas. Los espetos y el pescado fresco son lo mejor. Para grupos funciona muy bien."</p>
+        <div class="review-author">— Carlos R. · Google Reviews</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p class="review-text">"Buenas vistas, buena comida y buen ambiente. Perfectamente situado si vienes a pasear por el puerto de Málaga."</p>
+        <div class="review-author">— Ana M. · Google Reviews</div>
+      </div>
+    </div>
+    <div class="rating-summary">
+      <div>
+        <div class="rating-big">3.9</div>
+        <div class="stars" style="font-size:1.2rem; margin:0.3rem 0;">★★★★</div>
+        <div class="rating-detail">Valoración en Google</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="rating-big" style="font-size:2.5rem;">1.380</div>
+        <div class="rating-detail">reseñas verificadas</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="rating-big" style="font-size:2.5rem;">192</div>
+        <div class="rating-detail">fotos de clientes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO & INFO -->
+<section id="contacto">
+  <div class="section-inner">
+    <span class="section-label">Encuéntranos</span>
+    <h2 class="section-title">Reserva tu mesa</h2>
+    <div class="divider"></div>
+    <div class="info-grid">
+      <div class="info-block">
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">Dirección</div>
+            <div class="info-val">Puerto de Málaga, Muelle 2<br>El Palmeral de las Sorpresas<br>29001 Málaga, Andalucía</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📞</span>
+          <div>
+            <div class="info-label">Teléfono</div>
+            <div class="info-val"><a href="tel:+34952609649">+34 952 60 96 49</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🕐</span>
+          <div>
+            <div class="info-label">Horario</div>
+            <div class="info-val">Todos los días<br>11:00 – 02:00</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">💶</span>
+          <div>
+            <div class="info-label">Precio medio</div>
+            <div class="info-val">€20 – €30 por persona</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📘</span>
+          <div>
+            <div class="info-label">Redes sociales</div>
+            <div class="info-val"><a href="https://www.facebook.com/ElPalmeral.MLG/" target="_blank" rel="noopener">Facebook: @ElPalmeral.MLG</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h3>¿Listo para visitarnos?</h3>
+        <p>Reserva tu mesa por teléfono o ven directamente. Somos el restaurante con mejores vistas del Puerto de Málaga. Te esperamos con el mar de fondo.</p>
+        <div class="cta-actions">
+          <a href="tel:+34952609649" class="cta-btn gold">
+            📞 Llamar: +34 952 60 96 49
+          </a>
+          <a href="https://maps.google.com/?q=Restaurante+El+Palmeral+Malaga+Muelle+2" target="_blank" rel="noopener" class="cta-btn outline">
+            🗺️ Cómo llegar
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3198.2!2d-4.4163!3d36.7167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd72f789e5fca89b%3A0x1a3f2c8f7b0a0d0e!2sMuelle%202%2C%20Puerto%20de%20M%C3%A1laga!5e0!3m2!1ses!2ses!4v1714000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Restaurante El Palmeral Málaga">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">El <span>Palmeral</span> · Málaga</div>
+    <p style="font-size:0.88rem; margin-bottom:1rem;">Puerto de Málaga, Muelle 2 · El Palmeral de las Sorpresas · 29001 Málaga</p>
+    <ul class="footer-links">
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#especialidades">Carta</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="https://www.facebook.com/ElPalmeral.MLG/" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Restaurante El Palmeral · Todos los derechos reservados</div>
+  </div>
+</footer>
+
+</body>
+</html>
